@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MeetDistrict email templates</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -250,6 +251,51 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .lsb .lsb-nav::-webkit-scrollbar{display:none}
 @media (max-width:1280px){.lsb .lsb-ctx{display:none}}
 @media (max-width:1100px){.lsb .lsb-name{display:none}.lsb .lsb-me>button{padding:3px}.lsb .lsb-nav{gap:4px}}
+
+/* ===== leadstreet UI (chrome only; the emails keep the MeetDistrict style) ===== */
+:root{--ls-red:#d02329;--ls-ink:#0b0a0a;--ls-text:#404040;--ls-muted:#737373;--ls-line:#e5e5e5;--ls-bg:#f5f5f5;--ls-card:#fafafa;--ls-font:Archivo,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{background:var(--ls-bg)}
+.app{font-family:var(--ls-font);color:var(--ls-text);padding-top:28px}
+.bar{justify-content:space-between;gap:12px 16px}
+.vers{gap:8px}
+.ctrls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.vers button,.seg button{font-family:var(--ls-font);font-weight:600;font-size:14px;line-height:20px;border-radius:9999px;padding:8px 16px;border:1px solid var(--ls-line);background:#fff;color:var(--ls-text);transition:border-color .15s,background .15s,color .15s}
+.vers button:hover{border-color:#bdbdbd}
+.vers button[aria-pressed=true]{background:var(--ls-ink);border-color:var(--ls-ink);color:#fafafa}
+.seg{background:#ebebeb;border-radius:9999px;padding:3px;gap:0}
+.seg button{border:0;background:transparent;padding:6px 14px;color:var(--ls-muted)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ls-ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bar label{font-family:var(--ls-font);font-weight:600;font-size:14px;color:var(--ls-text);gap:8px}
+.bar input[type=checkbox]{-webkit-appearance:none;appearance:none;width:34px;height:20px;border-radius:9999px;background:#d4d4d4;position:relative;cursor:pointer;margin:0;transition:background .15s;flex:0 0 34px}
+.bar input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .15s}
+.bar input[type=checkbox]:checked{background:var(--ls-red)}
+.bar input[type=checkbox]:checked::after{transform:translateX(14px)}
+.frame{background:#ececec;border-radius:24px;padding:32px 0}
+.side{font-family:var(--ls-font);background:var(--ls-card);border:1px solid var(--ls-line);border-radius:24px;padding:24px;box-shadow:0 10px 30px -18px rgba(0,0,0,.18)}
+.side h2{font-family:var(--ls-font);font-weight:700;font-size:22px;line-height:28px;color:var(--ls-ink);margin-bottom:8px}
+.side .use{font-size:14px;line-height:21px;color:var(--ls-muted)}
+.side .use b{color:var(--ls-ink)!important}
+.side h3{font-family:var(--ls-font);font-weight:600;font-size:12px;letter-spacing:.08em;color:var(--ls-muted);margin:20px 0 10px}
+.side ol{font-size:14px;line-height:20px;padding-left:22px}
+.side ol li::marker{color:var(--ls-red);font-weight:700}
+.side li b{color:var(--ls-ink)}
+.sw i{width:30px;height:30px;border-radius:8px}
+.note{font-size:12px;line-height:18px;color:var(--ls-muted);border-top:1px solid var(--ls-line);margin-top:20px;padding-top:14px}
+.ov{gap:24px;max-width:none}
+.ovc{font-family:var(--ls-font);background:var(--ls-card);border:1px solid var(--ls-line);border-radius:24px;padding:24px;transition:border-color .15s,box-shadow .15s}
+.ovc:hover{border-color:#d4d4d4;box-shadow:0 14px 34px -20px rgba(0,0,0,.25)}
+.ovc h3{font-family:var(--ls-font);font-weight:700;font-size:22px;color:var(--ls-ink)}
+.ovc h3 svg{border-radius:8px}
+.ovc .why{font-size:14px;line-height:21px;color:var(--ls-muted);margin-bottom:16px}
+.mini{border-radius:16px;border-color:var(--ls-line)}
+.ovc table{font-size:14px}
+.ovc td{border-top:1px solid var(--ls-line);padding:10px 0}
+.ovc td:first-child{color:var(--ls-red);font-weight:700}
+.ovc td a{color:var(--ls-ink)!important;text-decoration:none;font-weight:600}
+.ovc tr:hover td a{color:var(--ls-red)!important}
+.ovc td a::after{content:" →";color:var(--ls-red);opacity:0;transition:opacity .15s}
+.ovc tr:hover td a::after{opacity:1}
+.ovc td small{color:var(--ls-muted)}
 </style>
 </head>
 <body>
@@ -457,7 +503,7 @@ function overview(){
 function view(){
   document.querySelector('.app').classList.remove('solo');
   const x=T[cur.t],v=x.versions[cur.v];
-  $('#stage').innerHTML=`<div class="bar"><div class="vers">${x.versions.map((y,i)=>`<button data-i="${i}" aria-pressed="${i===cur.v}">${y.id} · ${y.name}</button>`).join('')}</div><div class="seg"><button data-vp="d" aria-pressed="${cur.vp==='d'}">Desktop 600</button><button data-vp="m" aria-pressed="${cur.vp==='m'}">Mobile 375</button></div><label><input type="checkbox" id="mods" ${cur.mods?'checked':''}> Modulenamen</label><label><input type="checkbox" id="pt" ${cur.pt?'checked':''}> Fototype</label></div><div class="frame"><div class="mail ${x.theme} ${cur.vp==='m'?'m':''} ${cur.mods?'show-mods':''} ${cur.pt?'show-pt':''}" id="mail">${v.secs().join('')}</div></div>`;
+  $('#stage').innerHTML=`<div class="bar"><div class="vers">${x.versions.map((y,i)=>`<button data-i="${i}" aria-pressed="${i===cur.v}">${y.id} · ${y.name}</button>`).join('')}</div><div class="ctrls"><div class="seg"><button data-vp="d" aria-pressed="${cur.vp==='d'}">Desktop 600</button><button data-vp="m" aria-pressed="${cur.vp==='m'}">Mobile 375</button></div><label><input type="checkbox" id="mods" ${cur.mods?'checked':''}> Modulenamen</label><label><input type="checkbox" id="pt" ${cur.pt?'checked':''}> Fototype</label></div></div><div class="frame"><div class="mail ${x.theme} ${cur.vp==='m'?'m':''} ${cur.mods?'show-mods':''} ${cur.pt?'show-pt':''}" id="mail">${v.secs().join('')}</div></div>`;
   const mods=[...document.querySelectorAll('#mail .mod')].map(m=>m.dataset.mod);
   $('#side').innerHTML=`<h2>${v.id} · ${v.name}</h2><p class="use"><b style="color:var(--ink)">${v.type}.</b> ${v.use}</p><h3>Familie: ${x.name}</h3><div class="sw">${x.colors.map(c=>`<i style="background:var(${c})"></i>`).join('')}</div><p class="use" style="margin-top:8px">${x.why}</p><h3>Opbouw (${mods.length} secties)</h3><ol>${mods.map(m=>{const[a,b]=m.split(' · ');return`<li><b>${a}</b>${b?` <span>· ${b}</span>`:''}</li>`}).join('')}</ol><p class="note">Mockup, geen productiecode. Foto's: meetdistrict.com. Ze staan in een vaste verhouding en vullen die altijd. In de mail gebeurt dat met background-cover + VML voor Outlook. Afgeronde hoeken vallen in classic Outlook terug op recht. Alle titels in Helvetica Neue.</p>`;
 }
@@ -481,6 +527,6 @@ render();
 </script>
 <script>addEventListener("DOMContentLoaded",()=>setTimeout(()=>{try{tabs()}catch(e){}},0));</script>
 <script src="ls-bar.js" data-title="Voorstel email templates" data-brand="MeetDistrict" data-nav="Overzicht|#overzicht;Events|#events;Praktisch|#prak;Community|#comm;Newsletter|#news" defer></script>
-<script src="feedback.js" data-site="meetdistrict-email" data-accent="#3C489D" defer></script>
+<script src="feedback.js" data-site="meetdistrict-email" data-accent="#d02329" defer></script>
 </body>
 </html>
