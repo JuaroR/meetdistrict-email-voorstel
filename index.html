@@ -24,6 +24,7 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .tabs button i{width:10px;height:10px;display:block}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .vers button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--cb25);border-color:var(--rb);color:var(--rb)}
+.app.solo{grid-template-columns:1fr}.app.solo .side{display:none}.app.solo .ov{max-width:1100px}
 .app{max-width:1280px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
 @media (max-width:1000px){.app{grid-template-columns:1fr}}
 .stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
@@ -234,24 +235,9 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .ftB a{color:var(--ink)}
 @container (max-width:480px){.ftB{padding:20px}}
 
-/* leadstreet branding */
-.ls-bar{position:relative;overflow:hidden;background:linear-gradient(135deg,#B91C21 0%,#7F1619 100%);color:#fff}
-.ls-bar::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:18px 18px;background-position:-1px -1px;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%)}
-.ls-bar-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.ls-bar a.ls-home{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:500 13px var(--pop)}
-.ls-bar img{height:26px;width:auto;display:block}
-.ls-bar .ls-sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
-.ls-bar .ls-txt{opacity:.9}
-.ls-bar a.ls-cta{background:#F5C518;color:#0B0A0A;font:700 12px var(--pop);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.top{top:0}
-@media (max-width:640px){.ls-bar .ls-sep,.ls-bar .ls-txt{display:none}}
 </style>
 </head>
 <body>
-<div class="ls-bar"><div class="ls-bar-in">
-  <a class="ls-home" href="https://www.leadstreet.be" target="_blank" rel="noopener"><img src="leadstreet-logo-white.png" alt="leadstreet · HubSpot. Done Right."><span class="ls-sep"></span><span class="ls-txt">Voorstel voor MeetDistrict, ontworpen en gebouwd door leadstreet</span></a>
-  <a class="ls-cta" href="https://www.leadstreet.be" target="_blank" rel="noopener">leadstreet.be &rarr;</a>
-</div></div>
 <div class="top"><div class="top-in">
   <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M4 4V28L16 16ZM28 4V28L16 16Z" fill="none" stroke="#1F1F1F" stroke-width="3.2"/></svg>MeetDistrict · email templates <small>voorstel v2</small></div>
   <div class="tabs" id="tabs"></div>
@@ -452,26 +438,12 @@ function tabs(){
   $('#tabs').innerHTML=`<button data-t="overview" aria-pressed="${cur.t==='overview'}">Overzicht</button>`+Object.entries(T).map(([k,x])=>`<button data-t="${k}" aria-pressed="${k===cur.t}"><i style="background:${x.chip}"></i>${x.name}</button>`).join('');
 }
 function overview(){
-  $('#stage').innerHTML=`<div class="rules"><h2>Eén lijn, vier families</h2><ol>
-   <li><b>Zelfde frame:</b> header (logo links, type rechts), hero, witte body, footer. Altijd in die volgorde.</li>
-   <li><b>Herkenning in 1 seconde:</b> de kleur van het hero-paneel + het brand-icoon + het typelabel rechtsboven.</li>
-   <li><b>Elke hero eindigt op een afgeronde hoek rechtsonder</b> (100px), ook als er een foto onder staat.</li>
-   <li><b>Alle titels in Helvetica Neue</b>, tekst in Poppins. Geen Recoleta: Gmail en Outlook kunnen het niet tonen.</li>
-   <li><b>Info staat in lichte, rechte vlakken</b> in de tint van de familie. Ronde hoeken alleen op hero, CTA en foto's. Meldingen altijd in hetzelfde gele blok.</li>
-   <li><b>Elke mail sluit af met een echte host</b> (foto + naam), nooit met een anonieme “team”-regel.</li>
-   <li><b>Foto's in vaste verhoudingen</b> (16:9, 1:1, 4:3) die altijd gevuld zijn: licht, open en spontaan.</li>
-   <li><b>Elk fotovak heeft een vast fototype</b> uit de guideline. <b>Dream</b> (detail, hand, geen volledig gezicht) voor de hero van updates en de stappen in de zigzag. <b>Offer</b> (warm, geënsceneerd) voor de hero van welkom en membership. <b>Proof</b> (echte momenten) voor events, recaps en de nieuwsbrief.</li>
-   <li><b>Knoppen zijn altijd rechthoekig</b>, max. 2 per groep: regal-blue op licht, lichtblauw op een kleurvlak. Een tweede knop is secundair (lichtblauw of wit).</li></ol></div>
-   <div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
+  $('#stage').innerHTML=`<div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
   document.querySelectorAll('.mini').forEach(m=>{const s=m.clientWidth/600;m.querySelector('.mail').style.transform=`scale(${s})`;});
-  $('#side').innerHTML=`<h2>Welke mails stuurt MeetDistrict?</h2><p class="use">Een coworking space communiceert met Members over vier dingen. Elke familie heeft een eigen kleur, icoon en label.</p>
-   <h3>Events</h3><ul><li>Uitnodiging groot event <span>E1</span></li><li>Workshop, Academy, Lunch &amp; Learn <span>E2</span></li><li>Event op alle locaties <span>E3</span></li><li>Reminder / last call <span>E1–E3</span></li><li>Recap met foto's <span>E4</span></li></ul>
-   <h3>Praktisch</h3><ul><li>Parking, matchdagen <span>P1</span></li><li>Storing, werken, veiligheid, brandoefening <span>P2</span></li><li>Openingsuren, feestdagen, sluitingen <span>P3</span></li></ul>
-   <h3>Community</h3><ul><li>Nieuwe dienst of wijziging (koffie, catering, app, prijzen) <span>C1</span></li><li>Giveaway, oproep, felicitatie, charity <span>C2</span></li><li>Welkom nieuwe Member <span>C3</span></li><li>Membership loopt af, verlenging, upgrade <span>C4</span></li><li>Enquête / feedback <span>C2</span></li></ul>
-   <h3>Newsletter</h3><ul><li>Maandoverzicht <span>N1</span></li><li>Locatie in de kijker <span>N2</span></li><li>Perks, nieuwe Members, jobs, upsell van ruimtes <span>N1/N2</span></li></ul>
-   <p class="note">Niet in scope: boekingsbevestigingen en facturen. Die komen uit het boekingsplatform, niet uit HubSpot.</p>`;
+  $('#side').innerHTML='';document.querySelector('.app').classList.add('solo');
 }
 function view(){
+  document.querySelector('.app').classList.remove('solo');
   const x=T[cur.t],v=x.versions[cur.v];
   $('#stage').innerHTML=`<div class="bar"><div class="vers">${x.versions.map((y,i)=>`<button data-i="${i}" aria-pressed="${i===cur.v}">${y.id} · ${y.name}</button>`).join('')}</div><div class="seg"><button data-vp="d" aria-pressed="${cur.vp==='d'}">Desktop 600</button><button data-vp="m" aria-pressed="${cur.vp==='m'}">Mobile 375</button></div><label><input type="checkbox" id="mods" ${cur.mods?'checked':''}> Modulenamen</label><label><input type="checkbox" id="pt" ${cur.pt?'checked':''}> Fototype</label></div><div class="frame"><div class="mail ${x.theme} ${cur.vp==='m'?'m':''} ${cur.mods?'show-mods':''} ${cur.pt?'show-pt':''}" id="mail">${v.secs().join('')}</div></div>`;
   const mods=[...document.querySelectorAll('#mail .mod')].map(m=>m.dataset.mod);
@@ -494,6 +466,7 @@ document.addEventListener('change',e=>{if(e.target.id==='mods'){cur.mods=e.targe
 addEventListener('resize',()=>{if(cur.t==='overview')document.querySelectorAll('.mini').forEach(m=>{m.querySelector('.mail').style.transform=`scale(${m.clientWidth/600})`})});
 render();
 </script>
+<script src="ls-bar.js" data-title="Voorstel email templates" data-brand="MeetDistrict" data-nav="" defer></script>
 <script src="feedback.js" data-site="meetdistrict-email" data-accent="#3C489D" defer></script>
 </body>
 </html>
