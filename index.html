@@ -10,7 +10,7 @@
 :root{
   --ink:#1F1F1F;--db:#202450;--bx:#792D3C;--rb:#3C489D;--cb:#9FCFED;--sy:#F7E7A5;--vo:#D9563A;--bp:#F9B7B8;
   --cb25:#E7F3FB;--sy25:#FDF9E9;--vo25:#F5D5CE;--bp25:#FDEDED;--g:#6F7582;--hg:#EDEFF3;
-  --hel:"Helvetica Neue",Helvetica,Arial,sans-serif;--pop:Poppins,Arial,sans-serif;--rec:Fraunces,Georgia,serif;
+  --hel:"Helvetica Neue",Helvetica,Arial,sans-serif;--pop:Poppins,Arial,sans-serif;--rec:var(--hel);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -71,7 +71,7 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .h1{font:700 36px/1.1 var(--hel);margin:0 0 14px;letter-spacing:-.015em}
 .h2{font:700 27px/1.18 var(--hel);margin:0 0 12px}
 .h3{font:700 21px/1.25 var(--hel);margin:0 0 8px}
-.rec{font-family:var(--rec);font-weight:600;letter-spacing:-.01em}
+.rec{font-family:var(--rec);font-weight:700;letter-spacing:-.015em}
 @container (max-width:480px){.h1{font-size:28px}.h2{font-size:23px}.h3{font-size:19px}}
 .p{font:400 16px/1.65 var(--pop);margin:0 0 14px}
 .p:last-child{margin-bottom:0}
@@ -205,7 +205,7 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .spk-t{padding:16px 16px 0 0}
 .spk-t b{display:block;font:700 18px/1.25 var(--hel)}
 .spk-t span{display:block;font:400 13px/1.4 var(--pop);color:var(--g);margin-top:2px}
-.spk-t em{display:block;font:400 16px/1.4 var(--rec);font-style:normal;margin-top:10px;color:var(--a)}
+.spk-t em{display:block;font:600 15px/1.45 var(--pop);font-style:normal;margin-top:10px;color:var(--a)}
 @container (max-width:480px){.spk-t b{font-size:15px}.spk-t span{font-size:12px}.spk-t em{font-size:14px}}
 .pb{display:flex;gap:16px}.pb>div{flex:1;text-align:center}
 .pb .ph{width:110px;height:110px;margin:0 auto 10px}
@@ -440,7 +440,7 @@ function overview(){
    <li><b>Zelfde frame:</b> header (logo links, type rechts), hero, witte body, footer. Altijd in die volgorde.</li>
    <li><b>Herkenning in 1 seconde:</b> de kleur van het hero-paneel + het brand-icoon + het typelabel rechtsboven.</li>
    <li><b>Elke hero eindigt op een afgeronde hoek rechtsonder</b> (100px), ook als er een foto onder staat.</li>
-   <li><b>Titels in Helvetica Neue</b>, Recoleta alleen voor persoonlijke of feestelijke mails.</li>
+   <li><b>Alle titels in Helvetica Neue</b>, tekst in Poppins. Geen Recoleta: Gmail en Outlook kunnen het niet tonen.</li>
    <li><b>Info staat in lichte vlakken</b> in de tint van de familie, met dezelfde afgeronde hoek.</li>
    <li><b>Elke mail sluit af met een echte host</b> (foto + naam), nooit met een anonieme “team”-regel.</li>
    <li><b>Foto's in vaste verhoudingen</b> (16:9, 1:1, 4:3) die altijd gevuld zijn: licht, open en spontaan.</li>
@@ -459,7 +459,7 @@ function view(){
   const x=T[cur.t],v=x.versions[cur.v];
   $('#stage').innerHTML=`<div class="bar"><div class="vers">${x.versions.map((y,i)=>`<button data-i="${i}" aria-pressed="${i===cur.v}">${y.id} · ${y.name}</button>`).join('')}</div><div class="seg"><button data-vp="d" aria-pressed="${cur.vp==='d'}">Desktop 600</button><button data-vp="m" aria-pressed="${cur.vp==='m'}">Mobile 375</button></div><label><input type="checkbox" id="mods" ${cur.mods?'checked':''}> Modulenamen</label><label><input type="checkbox" id="pt" ${cur.pt?'checked':''}> Fototype</label></div><div class="frame"><div class="mail ${x.theme} ${cur.vp==='m'?'m':''} ${cur.mods?'show-mods':''} ${cur.pt?'show-pt':''}" id="mail">${v.secs().join('')}</div></div>`;
   const mods=[...document.querySelectorAll('#mail .mod')].map(m=>m.dataset.mod);
-  $('#side').innerHTML=`<h2>${v.id} · ${v.name}</h2><p class="use"><b style="color:var(--ink)">${v.type}.</b> ${v.use}</p><h3>Familie: ${x.name}</h3><div class="sw">${x.colors.map(c=>`<i style="background:var(${c})"></i>`).join('')}</div><p class="use" style="margin-top:8px">${x.why}</p><h3>Opbouw (${mods.length} secties)</h3><ol>${mods.map(m=>{const[a,b]=m.split(' · ');return`<li><b>${a}</b>${b?` <span>· ${b}</span>`:''}</li>`}).join('')}</ol><p class="note">Mockup, geen productiecode. Foto's: meetdistrict.com. Ze staan in een vaste verhouding en vullen die altijd. In de mail gebeurt dat met background-cover + VML voor Outlook. Afgeronde hoeken vallen in classic Outlook terug op recht. Fraunces staat hier in voor Recoleta.</p>`;
+  $('#side').innerHTML=`<h2>${v.id} · ${v.name}</h2><p class="use"><b style="color:var(--ink)">${v.type}.</b> ${v.use}</p><h3>Familie: ${x.name}</h3><div class="sw">${x.colors.map(c=>`<i style="background:var(${c})"></i>`).join('')}</div><p class="use" style="margin-top:8px">${x.why}</p><h3>Opbouw (${mods.length} secties)</h3><ol>${mods.map(m=>{const[a,b]=m.split(' · ');return`<li><b>${a}</b>${b?` <span>· ${b}</span>`:''}</li>`}).join('')}</ol><p class="note">Mockup, geen productiecode. Foto's: meetdistrict.com. Ze staan in een vaste verhouding en vullen die altijd. In de mail gebeurt dat met background-cover + VML voor Outlook. Afgeronde hoeken vallen in classic Outlook terug op recht. Alle titels in Helvetica Neue.</p>`;
 }
 function viewKey(){return cur.t==='overview'?'overzicht':cur.t+'-'+T[cur.t].versions[cur.v].id;}
 function viewLabel(){return cur.t==='overview'?'het overzicht':T[cur.t].versions[cur.v].id+' · '+T[cur.t].versions[cur.v].name;}
