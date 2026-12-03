@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MeetDistrict email templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F1F1F;--db:#202450;--bx:#792D3C;--rb:#3C489D;--cb:#9FCFED;--sy:#F7E7A5;--vo:#D9563A;--bp:#F9B7B8;
+  --cb25:#E7F3FB;--sy25:#FDF9E9;--vo25:#F5D5CE;--bp25:#FDEDED;--g:#6F7582;--hg:#EDEFF3;
+  --hel:"Helvetica Neue",Helvetica,Arial,sans-serif;--pop:Poppins,Arial,sans-serif;--rec:Fraunces,Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webkit-font-smoothing:antialiased}
+/* ---------- chrome ---------- */
+.top{background:#fff;border-bottom:1px solid #dde1e8;position:sticky;top:0;z-index:5}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.brand{font:700 15px var(--hel);display:flex;gap:8px;align-items:center;margin-right:auto}
+.brand small{font:400 13px var(--pop);color:var(--g)}
+.tabs,.vers,.seg{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.vers button,.seg button{font:600 13px var(--pop);border:1px solid #cfd4dd;background:#fff;color:var(--ink);padding:7px 12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.tabs button i{width:10px;height:10px;display:block}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vers button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--cb25);border-color:var(--rb);color:var(--rb)}
+.app{max-width:1280px;margin:0 auto;padding:18px 16px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+@media (max-width:1000px){.app{grid-template-columns:1fr}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;width:100%}
+.bar label{font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.frame{background:#F3F6FC;padding:24px 0;width:100%;display:flex;justify-content:center;overflow-x:auto}
+.side{background:#fff;padding:20px;position:sticky;top:70px}
+.side h2{font:700 20px var(--hel);margin:0 0 4px}
+.side .use{font-size:13px;color:var(--g);margin:0 0 14px;line-height:1.55}
+.side h3{font:700 12px var(--hel);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px;color:var(--g)}
+.side ol,.side ul{margin:0;padding-left:20px;font-size:13px;line-height:1.5}
+.side li{margin-bottom:5px}.side li span{color:var(--g)}
+.sw{display:flex;gap:6px}.sw i{width:28px;height:28px;display:block;border:1px solid rgba(0,0,0,.06)}
+.note{font-size:12px;color:var(--g);line-height:1.5;margin-top:14px;border-top:1px solid var(--hg);padding-top:12px}
+/* overview */
+.ov{width:100%;max-width:900px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:760px){.ov{grid-template-columns:1fr}}
+.ovc{background:#fff;padding:18px}
+.ovc h3{font:700 20px var(--hel);margin:0 0 2px;display:flex;align-items:center;gap:10px}
+.ovc h3 svg{width:30px;height:30px}
+.ovc .why{font-size:12px;color:var(--g);margin:0 0 12px}
+.mini{width:100%;aspect-ratio:600/420;overflow:hidden;position:relative;background:#fff;border:1px solid var(--hg);margin-bottom:12px}
+.mini .mail{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:none;width:600px;max-width:none}
+.ovc table{width:100%;border-collapse:collapse;font-size:13px}
+.ovc td{padding:6px 0;border-top:1px solid var(--hg);vertical-align:top}
+.ovc td:first-child{width:46px;font-weight:700;color:var(--g)}
+.ovc td small{display:block;color:var(--g)}
+.rules{width:100%;max-width:900px;background:#fff;padding:20px 22px;margin-bottom:20px}
+.rules h2{font:700 22px var(--hel);margin:0 0 10px}
+.rules ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6;columns:2;column-gap:28px}
+@media (max-width:760px){.rules ol{columns:1}}
+.rules li{break-inside:avoid;margin-bottom:6px}
+
+/* ---------- email canvas ---------- */
+.mail{width:600px;max-width:100%;background:#fff;container-type:inline-size;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.mail.m{width:375px}
+.mod{position:relative}
+.show-mods .mod{outline:1px dashed rgba(60,72,157,.4);outline-offset:-1px}
+.show-mods .mod::before{content:attr(data-mod);position:absolute;top:0;left:0;z-index:3;background:var(--rb);color:#fff;font:600 10px/1 var(--pop);padding:4px 6px}
+.pad{padding:40px}
+.sec{padding:40px 40px 0}
+.mod:has(.ftA),.mod:has(.ftB),.mod:has(.cta-b){margin-top:40px}
+@container (max-width:480px){.pad{padding:28px 20px}.sec{padding:32px 20px 0}.mod:has(.ftA),.mod:has(.ftB),.mod:has(.cta-b){margin-top:32px}}
+.k{font:700 12px var(--pop);letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}
+.h1{font:700 36px/1.1 var(--hel);margin:0 0 14px;letter-spacing:-.015em}
+.h2{font:700 27px/1.18 var(--hel);margin:0 0 12px}
+.h3{font:700 21px/1.25 var(--hel);margin:0 0 8px}
+.rec{font-family:var(--rec);font-weight:600;letter-spacing:-.01em}
+@container (max-width:480px){.h1{font-size:28px}.h2{font-size:23px}.h3{font-size:19px}}
+.p{font:400 16px/1.65 var(--pop);margin:0 0 14px}
+.p:last-child{margin-bottom:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-block;font:700 15px/1 var(--pop);padding:16px 24px;text-decoration:none;background:var(--rb);color:#fff;white-space:nowrap}
+.btn.ter{background:none!important;padding:12px 0;color:var(--rb)!important}
+@container (max-width:480px){.btns .btn:not(.ter){display:block;width:100%;text-align:center}}
+.row{display:flex}.row>*{flex:1 1 0;min-width:0}
+@container (max-width:480px){.row{display:block}}
+.sec-k{color:var(--a);margin-bottom:6px}
+/* photos: fixed ratio, always filled (= background cover + VML in the real email) */
+.ph{display:block;width:100%;background:#c9c4bd center/cover no-repeat;position:relative}
+.show-pt .ph[data-pt]::after{content:attr(data-pt);position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 11px var(--pop);letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;background:#fff;color:var(--ink)}
+.show-pt .ph[data-pt=Dream]::after{background:var(--sy)}.show-pt .ph[data-pt=Offer]::after{background:var(--cb)}.show-pt .ph[data-pt=Proof]::after{background:var(--bp)}
+.r-tl{border-top-left-radius:100px}.r-tr{border-top-right-radius:100px}.r-bl{border-bottom-left-radius:100px}.r-br{border-bottom-right-radius:100px}
+.blob{border-radius:50% 50% 50% 0}.round{border-radius:50%}
+@container (max-width:480px){.r-tl{border-top-left-radius:64px}.r-tr{border-top-right-radius:64px}.r-bl{border-bottom-left-radius:64px}.r-br{border-bottom-right-radius:64px}}
+
+/* themes = family recognition */
+.t-events{--a:var(--bx);--hero-bg:var(--bx);--hero-ink:#fff;--hero-t:var(--sy);--hero-k:var(--cb);--tint:var(--sy25);--a2:var(--sy);--badge:var(--sy);--badge-ink:var(--bx);--hbtn:var(--cb);--hbtn-ink:var(--db)}
+.t-prak{--a:var(--db);--hero-bg:var(--db);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--sy);--tint:var(--cb25);--a2:var(--cb);--badge:var(--sy);--badge-ink:var(--db);--hbtn:var(--cb);--hbtn-ink:var(--db)}
+.t-comm{--a:var(--vo);--hero-bg:var(--bp);--hero-ink:var(--ink);--hero-t:var(--bx);--hero-k:var(--bx);--tint:var(--bp25);--a2:var(--bp);--badge:var(--vo);--badge-ink:#fff;--hbtn:var(--rb);--hbtn-ink:#fff}
+.t-news{--a:var(--rb);--hero-bg:var(--rb);--hero-ink:#fff;--hero-t:#fff;--hero-k:var(--cb);--tint:var(--cb25);--a2:var(--cb);--badge:var(--cb);--badge-ink:var(--db);--hbtn:var(--cb);--hbtn-ink:var(--db)}
+
+/* header: identical in every mail; only tag changes */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 40px;background:#fff}
+@container (max-width:480px){.hd{padding:16px 20px}}
+.logo{display:inline-flex;align-items:center;gap:7px;font:700 19px var(--hel);letter-spacing:-.02em;color:var(--ink)}
+.logo svg{width:22px;height:22px}
+.logo.w{color:#fff}
+.htag{display:flex;align-items:center;gap:9px;font:700 11px var(--pop);letter-spacing:.12em;text-transform:uppercase;color:var(--a)}
+.htag svg{width:32px;height:32px;display:block}
+
+/* hero: always a colour panel in the family colour, block always ends in a rounded lower-right corner */
+.panel{background:var(--hero-bg);color:var(--hero-ink)}
+.panel .k{color:var(--hero-k)}
+.panel .h1{color:var(--hero-t)}
+.panel .p{color:var(--hero-ink)}
+.panel .btn{background:var(--hbtn);color:var(--hbtn-ink)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 14px var(--pop);margin:2px 0 0}
+.meta span{display:inline-flex;gap:7px;align-items:center}
+.meta svg{width:16px;height:16px;color:var(--hero-k)}
+.end{border-bottom-right-radius:100px}
+@container (max-width:480px){.end{border-bottom-right-radius:64px}}
+.heroB .row{align-items:stretch}
+.heroB .panel{display:flex;flex-direction:column;justify-content:center}
+.badge{flex:0 0 auto;width:108px;height:108px;border-radius:50%;background:var(--badge);color:var(--badge-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:700 26px/1 var(--hel);padding:10px}
+.badge small{font:600 11px/1.3 var(--pop);margin-top:5px}
+@container (max-width:480px){.badge{width:84px;height:84px;font-size:20px}}
+.ptop{display:flex;gap:18px;align-items:center;justify-content:space-between}
+.ptop>div:first-child{flex:1}
+.ico{width:60px;height:60px;display:block;margin-bottom:22px}
+
+/* text */
+.sig{display:flex;gap:14px;align-items:center;margin-top:24px}
+.sig .ph{width:56px;height:56px;flex:0 0 56px}
+.sig b{display:block;font:600 15px var(--pop)}
+.sig span{font-size:13px;color:var(--g)}
+.hl{background:var(--tint);padding:30px 36px;border-bottom-right-radius:100px;border-left:6px solid var(--a)}
+@container (max-width:480px){.hl{padding:24px 20px;border-bottom-right-radius:64px}}
+
+/* zigzag */
+.zz .row{display:flex!important;align-items:stretch}
+.zz .row>div:first-child{flex:0 0 50%;display:flex}
+.zz .row>div:first-child .ph{aspect-ratio:auto!important;height:auto;min-height:225px;flex:1}
+.zz .tx{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 32px}
+.zz .tx .p{font-size:14px;line-height:1.6}
+.zz .tx .h3{font-size:20px}
+.zz .tx .btns{margin-top:14px}
+.zz .rev{flex-direction:row-reverse}
+@container (max-width:480px){.zz .row>div:first-child{flex-basis:42%}.zz .row>div:first-child .ph{min-height:170px}.zz .tx{padding:18px 16px}.zz .tx .h3{font-size:16px}.zz .tx .p{font-size:13px}.zz .tx .k{font-size:10px}.zz .tx .btns .btn{padding:12px 10px;font-size:13px;white-space:normal}}
+/* info */
+.box{background:var(--tint);padding:22px 24px}
+
+.cols{display:flex;gap:12px}.cols>*{flex:1;min-width:0}
+@container (max-width:480px){.cols{display:block}.cols>*+*{margin-top:12px}}
+.ir{display:flex;gap:12px;align-items:flex-start;padding:6px 0;font-size:15px;line-height:1.45}
+.ir svg{width:18px;height:18px;flex:0 0 18px;margin-top:2px;color:var(--a)}
+.st{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--hg)}
+.st:last-child{border-bottom:0}
+.st .pn{width:44px;height:44px;flex:0 0 44px;background:var(--db);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px var(--hel)}
+.st .nm{flex:1;font:700 17px/1.3 var(--hel)}
+.st .nm span{display:block;font:400 14px/1.4 var(--pop);color:var(--g);margin-top:3px}
+.dot{display:inline-flex;align-items:center;gap:7px;font:600 13px var(--pop);white-space:nowrap}
+.dot::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.dot.r{color:#C8261B}.dot.o{color:#B4590A}.dot.g{color:#02803A}
+@container (max-width:480px){.st{flex-wrap:wrap}.st .act{width:100%;padding-left:58px}}
+.ag{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--hg)}
+.ag:last-child{border-bottom:0}
+.ag .d{width:62px;height:62px;flex:0 0 62px;background:var(--a2);display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 22px/1 var(--hel)}
+.ag .d small{font:600 11px var(--pop);text-transform:uppercase;margin-top:3px}
+.ag .w{flex:1;font:700 16px/1.3 var(--hel)}
+.ag .w span{display:block;font:400 14px var(--pop);color:var(--g)}
+.ck{display:flex;gap:12px;padding:7px 0;font-size:15px;line-height:1.5}
+.ck i{width:20px;height:20px;flex:0 0 20px;background:var(--a);margin-top:2px;position:relative}
+.ck i::after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font:700 12px var(--pop);text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px 8px;background:var(--a);color:#fff}
+.tbl td{padding:11px 8px;border-bottom:1px solid #dfe3ea}
+.tbl td:first-child{font-weight:600}
+.tbl .x{color:#C8261B;font-weight:600}
+@container (max-width:480px){.tbl{font-size:13px}.tbl th,.tbl td{padding:9px 5px}}
+
+/* cards */
+.cards{display:flex;gap:16px}.cards>*{flex:1;min-width:0}
+@container (max-width:480px){.cards{display:block}.cards>*+*{margin-top:16px}}
+.cA .bd{background:var(--tint);padding:16px 20px 22px}
+.cA .bd b{display:block;font:700 18px/1.25 var(--hel)}
+.cA .bd span{display:block;font-size:14px;margin:3px 0 10px;color:var(--g)}
+.cA .bd a{font:700 14px var(--pop);color:var(--ink)}
+.cB{background:var(--tint);padding:22px}
+.cB svg{width:44px;height:44px;display:block;margin-bottom:14px}
+.cB b{display:block;font:700 18px/1.25 var(--hel);margin-bottom:6px}
+.cB p{margin:0;font-size:14px;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.grid .ph:first-child{border-top-left-radius:100px}
+.grid .ph:last-child{border-bottom-right-radius:100px}
+
+/* notice */
+.al{display:flex;gap:14px;align-items:flex-start;background:#FBF3D2;border-left:4px solid var(--db);padding:18px 20px}
+.al svg{width:20px;height:20px;flex:0 0 20px;color:var(--db);margin-top:2px}
+.al b{display:block;font:700 17px/1.35 var(--hel);margin-bottom:4px}
+.al span{display:block;font:400 15px/1.55 var(--pop)}
+.nt{display:flex;gap:14px;align-items:center;padding:15px 18px;font-size:14px;line-height:1.5}
+.nt svg{width:20px;height:20px;flex:0 0 20px}
+.nt.info{background:var(--cb25)}.nt.imp{background:var(--sy)}.nt.warn{background:var(--vo25)}
+
+/* people */
+.spk{display:flex;gap:0}
+.spk>div{flex:1;min-width:0}
+.spk-t{padding:16px 16px 0 0}
+.spk-t b{display:block;font:700 18px/1.25 var(--hel)}
+.spk-t span{display:block;font:400 13px/1.4 var(--pop);color:var(--g);margin-top:2px}
+.spk-t em{display:block;font:400 16px/1.4 var(--rec);font-style:normal;margin-top:10px;color:var(--a)}
+@container (max-width:480px){.spk-t b{font-size:15px}.spk-t span{font-size:12px}.spk-t em{font-size:14px}}
+.pb{display:flex;gap:16px}.pb>div{flex:1;text-align:center}
+.pb .ph{width:110px;height:110px;margin:0 auto 10px}
+.pb b{display:block;font:700 16px var(--hel)}.pb span{font-size:13px;color:var(--g)}
+.pa{display:flex;gap:20px;align-items:center;background:var(--tint);padding:22px 24px}
+.pa .ph{width:88px;height:88px;flex:0 0 88px}
+@container (max-width:480px){.pa{flex-direction:column;align-items:flex-start}}
+
+/* cta */
+.cta-a{background:var(--hero-bg);color:var(--hero-ink);padding:32px 36px}
+.cta-a .k.sec-k{color:var(--hero-k)}.cta-a .h3{color:var(--hero-t)}.cta-a .p{color:var(--hero-ink)}.cta-a .btn{background:var(--hbtn);color:var(--hbtn-ink)}
+@container (max-width:480px){.cta-a{padding:24px 20px}}
+.cta-b{background:var(--hero-bg);color:var(--hero-ink);text-align:center}
+.cta-av{width:96px;height:96px;margin:0 auto 18px}.cta-av .ph{width:96px;height:96px;border:3px solid #fff}
+.cta-b .h2{color:var(--hero-t)}.cta-b .k{color:var(--hero-k)}.cta-b .btn{background:var(--hbtn);color:var(--hbtn-ink)}
+.pt{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.lg{width:110px;height:44px;background:var(--hg);display:flex;align-items:center;justify-content:center;font:700 12px var(--hel);color:#9aa0ab}
+
+/* footer: identical in every mail */
+.ftA{background:var(--db);color:#fff;text-align:center}
+.soc{display:flex;gap:10px;justify-content:center;margin:16px 0 18px}
+.soc i{width:34px;height:34px;border-radius:50%;background:var(--cb);color:var(--db);display:flex;align-items:center;justify-content:center;font:700 12px var(--hel);font-style:normal}
+.loc{font:600 12px var(--pop);letter-spacing:.08em;text-transform:uppercase;color:var(--cb);margin-bottom:14px}
+.fl{font-size:12px;line-height:1.7;color:#C7C8D4}.fl a{color:#fff}
+.ftB{padding:24px 40px;font-size:12px;line-height:1.7;color:var(--g);background:var(--hg)}
+.ftB a{color:var(--ink)}
+@container (max-width:480px){.ftB{padding:20px}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M4 4V28L16 16ZM28 4V28L16 16Z" fill="none" stroke="#1F1F1F" stroke-width="3.2"/></svg>MeetDistrict · email templates <small>voorstel v2, leadstreet</small></div>
+  <div class="tabs" id="tabs"></div>
+</div></div>
+<div class="app">
+  <div class="stage" id="stage"></div>
+  <aside class="side" id="side"></aside>
+</div>
+<script>
+const U=p=>'https://meetdistrict.com/wp-content/uploads/'+p;
+const IMG={reception:U('2024/12/2024-11-25_Photo9_FlexSpaces.webp'),sofa:U('2026/10/MD_Gent_People_Offices_009.webp'),office:U('2026/10/MD_Gent_People_Offices_019.webp'),board:U('2026/10/MD_Gent_People_BoardRoom515_006.webp'),audit:U('2024/03/website_EventSpace_auditorium_coverphoto.webp'),gent:U('2024/11/MD_Gent_Building_004.webp'),berchem:U('2023/10/berchem-buiten.webp'),brainstorm:U('2023/12/2022-03-21_MD-daily-images-brainstorm_5.webp'),cowork:U('2026/10/MD_Gent_People_Offices_023.webp'),pitch:U('2023/12/20221011_PitchYourBusiness_Gent_11.webp'),market:U('2024/03/website_EventSpace_MarketPlace_coverphoto.webp'),market2:U('2024/03/website_EventSpace_MarketPlace_photo2.webp'),breakout:U('2024/03/website_EventSpace_BreakOut_photo1.webp'),lounge:U('2023/12/MD_Gent_People_001.webp'),hostG:U('2026/02/MD_Gent_Host_001.webp'),earth:U('2025/02/2024-04-22_EarthDay_Gent_002.webp'),hostsB:U('2026/03/MD_Berchem_Hosts_001-scaled.webp'),loud:U('2025/02/MD_Berchem_LoudDistrict_012.webp'),game:U('2025/02/MD_Berchem_GameCorner_001.webp'),hostBr:U('2025/05/MD_Brussel_Host_003_favo.webp'),caritas:U('2025/06/2025-06-17_Caritas_International_Belgium_007.webp'),hostD:U('2025/05/MD_Diegem_Host_001_favo.webp'),indian:U('2025/01/MeetDistrict-Indian-Summer-73.webp'),indianD:U('2025/02/2024-09-19_IndianSummerEvent_Diegem_002.webp'),diegem:U('2023/12/MD_Diegem_People_12.webp'),earth2:U('2024/02/2024-04-22_EarthDay_Gent_073.webp'),woman:U('2023/12/MD_Gent_People_046.webp'),ppl43:U('2023/12/MD_Gent_People_043.webp'),mb4:U('2023/12/20230511_MB-people_4.webp'),
+ /* dream: details, hands, hinted presence */
+ phoneHand:U('2024/12/2024-12-16_Photo7_MegaApp.webp'),nespresso:U('2024/02/MD_sustainability_shoot_nespresso-1.webp'),plates:U('2024/02/MD_sustainability_shoot_plates-1.webp'),tork:U('2024/02/MD_sustainability_shoot_tork-1.webp'),foodDetail:U('2024/02/2024-04-22_EarthDay_Gent_047-1.webp'),silent:U('2023/12/MD_Gent_People_008-1.webp'),walk:U('2023/12/MD_Gent_People_040-1.webp'),bike:U('2024/03/2024-03-07_Photo1_Blog_WorkLifeBalance-scaled-1.webp'),
+ /* offer: staged, warm, picture perfect */
+ tap:U('2024/09/2024-09-02_Photo2_MeetDistricts-approach-to-workplace-wellbeing-scaled-1.webp'),wellbeing:U('2024/09/2024-09-02_Coverphoto1_MeetDistricts-approach-to-workplace-wellbeing-scaled-1.webp'),hacks:U('2024/05/2024-05-22_Coverphoto_Workspace-hacks-1-1.webp'),hacks2:U('2024/05/2024-05-22_Photo2_Workspace-hacks-1-1.webp'),offices25:U('2026/10/MD_Gent_People_Offices_025.webp'),appMan:U('2024/12/2024-12-16_CoverPhoto1_MegaApp-scaled.jpg'),ppl24:U('2023/12/MD_Gent_People_024-1.webp'),productive:U('2025/01/2025-01-10_Photo7_productieve_werkplek-scaled.jpg'),
+ /* proof: real moments at events */
+ summer:U('2024/06/2024-06-21_Coverphoto_SummerOfficeVibes-1.webp'),summer2:U('2024/06/2024-06-21_Photo2_SummerOfficeVibes-1.webp'),summer3:U('2024/06/2024-06-21_Photo1_SummerOfficeVibes-1.webp'),indian75:U('2023/12/MeetDistrict-Indian-Summer-75-1.webp'),goodMember:U('2024/09/2024-05-01_Coverphoto1_Good_Member-1.webp'),goodMember2:U('2024/09/2024-05-01_Photo3_Good_Member-1.webp'),earth65:U('2024/02/2024-04-22_EarthDay_Gent_065-1.webp'),earth27:U('2024/02/2024-04-22_EarthDay_Gent_027-1.webp'),earthD45:U('2024/02/2024-04-22_EarthDay_Diegem_045-1.webp'),earthD27:U('2024/02/2024-04-22_EarthDay_Diegem_027-1.webp'),bam:U('2024/10/2024-12-05_BAMMarketingCongress_012.webp')};
+const PT={};
+'phoneHand nespresso plates tork foodDetail silent walk bike'.split(' ').forEach(k=>PT[k]='Dream');
+'tap wellbeing hacks hacks2 offices25 appMan ppl24 productive sofa office board reception lounge cowork brainstorm gent berchem diegem breakout market2 game'.split(' ').forEach(k=>PT[k]='Offer');
+'summer summer2 summer3 indian75 indian indianD goodMember goodMember2 earth earth2 earth65 earth27 earthD45 earthD27 bam caritas market pitch audit'.split(' ').forEach(k=>PT[k]='Proof');
+const ic={
+ cal:'<svg viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="14" fill="currentColor"/><rect x="5" y="1" width="2.4" height="5" fill="currentColor"/><rect x="12.6" y="1" width="2.4" height="5" fill="currentColor"/><rect x="4" y="8" width="12" height="1.6" fill="#fff"/></svg>',
+ clock:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><path d="M10 5v5l3.5 2" stroke="#fff" stroke-width="2" fill="none"/></svg>',
+ pin:'<svg viewBox="0 0 20 20"><path d="M10 1a6.5 6.5 0 0 0-6.5 6.5C3.5 12.5 10 19 10 19s6.5-6.5 6.5-11.5A6.5 6.5 0 0 0 10 1Z" fill="currentColor"/><circle cx="10" cy="7.5" r="2.4" fill="#fff"/></svg>',
+ eur:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="currentColor"/><text x="10" y="14" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial" fill="#fff">€</text></svg>',
+ user:'<svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="4" fill="currentColor"/><path d="M2 19c0-4.4 3.6-7 8-7s8 2.6 8 7Z" fill="currentColor"/></svg>',
+ wifi:'<svg viewBox="0 0 20 20"><path d="M1 7a13 13 0 0 1 18 0l-2 2a10 10 0 0 0-14 0Zm4 4a7.5 7.5 0 0 1 10 0l-2 2a4.5 4.5 0 0 0-6 0Z" fill="currentColor"/><circle cx="10" cy="16" r="2" fill="currentColor"/></svg>',
+ key:'<svg viewBox="0 0 20 20"><circle cx="6" cy="10" r="5" fill="currentColor"/><rect x="9" y="8.6" width="10" height="2.8" fill="currentColor"/><rect x="15" y="10" width="2.6" height="5" fill="currentColor"/><circle cx="6" cy="10" r="1.8" fill="#fff"/></svg>',
+ info:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="8.5" width="2" height="6" fill="#fff"/><circle cx="10" cy="6" r="1.2" fill="#fff"/></svg>',
+ warn:'<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor"/><rect x="9" y="5" width="2" height="6.5" fill="#fff"/><circle cx="10" cy="14.3" r="1.2" fill="#fff"/></svg>',
+ cam:'<svg viewBox="0 0 20 20"><rect x="1" y="5" width="13" height="10" fill="currentColor"/><path d="M14 9l5-3v8l-5-3Z" fill="currentColor"/></svg>'
+};
+/* brand icons, drawn in the style of the iconography page */
+const bi={
+ star:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M32 8C33.5 27 37 30.5 56 32 37 33.5 33.5 37 32 56 30.5 37 27 33.5 8 32 27 30.5 30.5 27 32 8Z" fill="${f}"/></svg>`,
+ cap:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M32 16 56 28 32 40 8 28Z" fill="${f}"/><path d="M18 34v8a14 8 0 0 0 28 0v-8L32 41Z" fill="${f}" opacity=".7"/></svg>`,
+ park:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><circle cx="32" cy="32" r="19" fill="${f}"/><text x="32" y="40.5" text-anchor="middle" font-family="Helvetica Neue,Arial" font-weight="700" font-size="23" fill="${b}">P</text></svg>`,
+ heart:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M32 50 13 30a10 10 0 0 1 19-11 10 10 0 0 1 19 11Z" fill="${f}"/></svg>`,
+ bell:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M18 44V30a14 14 0 0 1 28 0v14l4 4H14Z" fill="${f}"/><circle cx="32" cy="51" r="4" fill="#202450"/></svg>`,
+ cup:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M14 28h30a15 15 0 0 1-30 0Z" fill="${f}"/><path d="M44 30a6 6 0 0 1 0 10" stroke="${f}" stroke-width="4" fill="none"/></svg>`,
+ person:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><circle cx="32" cy="22" r="8" fill="${f}"/><path d="M16 34h32a16 16 0 0 1-32 0Z" fill="${f}"/></svg>`,
+ keyhole:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><circle cx="32" cy="32" r="20" fill="${f}"/><circle cx="32" cy="26" r="5" fill="#F9B7B8"/><path d="M29 29h6l3 13H26Z" fill="#F9B7B8"/></svg>`,
+ warnb:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><path d="M32 12 54 50H10Z" fill="${f}"/><rect x="30" y="26" width="4" height="13" fill="${b}"/><circle cx="32" cy="44" r="2.5" fill="${b}"/></svg>`,
+ clockb:(b,f)=>`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b}"/><circle cx="32" cy="32" r="20" fill="${f}"/><path d="M32 20v12l9 6" stroke="${b}" stroke-width="4" fill="none"/></svg>`
+};
+const logo=w=>`<span class="logo${w?' w':''}"><svg viewBox="0 0 32 32"><path d="M4 4V28L16 16ZM28 4V28L16 16Z" fill="none" stroke="${w?'#fff':'#1F1F1F'}" stroke-width="3.4"/></svg>MeetDistrict<sup style="font-size:8px">®</sup></span>`;
+const ph=(k,ratio,cls='')=>`<div class="ph ${cls}" ${PT[k]&&!/round/.test(cls)?`data-pt="${PT[k]}"`:''} style="aspect-ratio:${ratio};background-image:url('${IMG[k]}')" role="img" aria-label="${k}"></div>`;
+const M=(n,h)=>`<section class="mod" data-mod="${n}">${h}</section>`;
+const btns=(a,cls='')=>a&&a.length?`<div class="btns ${cls}">${a.map(b=>`<a class="btn ${b[1]||''}">${b[0]} →</a>`).join('')}</div>`:'';
+const P=t=>`<p class="p">${t}</p>`;
+const meta=m=>m?`<div class="meta">${m.map(x=>`<span>${ic[x[0]]}${x[1]}</span>`).join('')}</div>`:'';
+
+/* ---------- modules ---------- */
+const header=o=>M('Header',`<div class="hd">${logo()}<span class="htag">${o.label}${bi[o.icon]('var(--a)', o.f||'var(--a2)')}</span></div>`);
+const heroA=o=>M('Hero · A tekst boven, foto onder',`<div class="panel pad"><p class="k">${o.k}</p><h1 class="h1 ${o.rec?'rec':''}">${o.t}</h1>${meta(o.m)}${o.p?`<div style="margin-top:14px">${P(o.p)}</div>`:''}${btns(o.b)}</div>${ph(o.img,'16/9','r-br')}`);
+const heroB=o=>M('Hero · B tekst links, 1:1 foto rechts',`<div class="heroB"><div class="row"><div class="panel pad"><p class="k">${o.k}</p><h1 class="h1 ${o.rec?'rec':''}" style="font-size:32px">${o.t}</h1>${meta(o.m)}${btns(o.b)}</div><div>${ph(o.img,'1/1','r-br')}</div></div></div>`);
+const heroC=o=>M('Hero · C poster',`<div class="panel pad end"><div class="ptop"><div><p class="k">${o.k}</p><h1 class="h1 rec" style="font-size:42px;margin:0">${o.t}</h1></div><div class="badge">${o.badge}<small>${o.badgeS||''}</small></div></div><div style="margin:28px auto 0;max-width:400px">${ph(o.img,'1/1','blob')}</div>${meta(o.m)?`<div style="margin-top:24px">${meta(o.m)}</div>`:''}${btns(o.b)}</div>`);
+const heroD=o=>M('Hero · D aankondiging (geen foto)',`<div class="panel pad end">${bi[o.icon](o.ib||'var(--a2)',o.if||'var(--hero-bg)').replace('<svg','<svg class="ico"')}<p class="k">${o.k}</p><h1 class="h1 ${o.rec?'rec':''}">${o.t}</h1>${meta(o.m)}</div>`);
+
+const sig=(o={})=>`<div class="sig">${ph(o.img||'hostsB','1/1','round')}<div><b>${o.n||'Febe &amp; Lynn'}</b><span>${o.r||'Your Hosts · MeetDistrict Berchem'}</span></div></div>`;
+const textA=o=>M('Tekst · A standaard',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}${o.p.map(P).join('')}${btns(o.b)}</div>`);
+const textB=o=>M('Tekst · B brief + host-signatuur',`<div class="sec">${P(o.hi||'Dear Member,')}${o.p.map(P).join('')}<p class="p">${o.bye||'Warm regards,'}</p>${sig(o.s)}</div>`);
+const textC=o=>alertBox(o.t,o.p);
+
+function zigzag(o){
+ const n=o.items.length;
+ const rows=o.items.map((it,i)=>{
+   const right=(i%2===0)===(o.start!=='left');
+   const s=right?'l':'r';let r='';
+   if(i===0)r+=' r-t'+s; if(i===n-1)r+=' r-b'+s;
+   return `<div class="row ${right?'rev':''}"><div>${ph(it.img,o.ratio||'4/3',r.trim())}</div><div class="tx">${it.k?`<p class="k sec-k">${it.k}</p>`:''}<h3 class="h3">${it.t}</h3><p class="p">${it.p}</p>${it.b?btns([[it.b]]):''}</div></div>`;
+ }).join('');
+ return M(`Zigzag · ${n} items`,`<div class="zz sec" style="padding-left:0;padding-right:0">${o.h?`<div style="padding:0 40px 24px"><p class="k sec-k">${o.k||''}</p><h2 class="h2">${o.h}</h2></div>`:''}${rows}</div>`);
+}
+const infoA=o=>M('Infolijst · A details',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}<div class="cols">${o.cols.map((c,i,a)=>`<div class="box">${c.t?`<p class="h3" style="font-size:17px;margin-bottom:6px">${c.t}</p>`:''}${c.r.map(r=>`<div class="ir">${ic[r[0]]}<span>${r[1]}</span></div>`).join('')}</div>`).join('')}</div>${btns(o.b)}</div>`);
+const infoB=o=>M('Infolijst · B status',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}${o.r.map(r=>`<div class="st"><div class="pn">${r.n}</div><div class="nm">${r.t}<span>${r.s}</span></div><div class="act">${r.b?`<a class="btn">${r.b} →</a>`:`<span class="dot ${r.c}">${r.l}</span>`}</div></div>`).join('')}</div>`);
+const infoC=o=>M('Infolijst · C agenda',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}${o.r.map(r=>`<div class="ag"><div class="d">${r.d}<small>${r.m}</small></div><div class="w">${r.t}<span>${r.s}</span></div>${r.b?`<a class="btn ter">${r.b} →</a>`:''}</div>`).join('')}</div>`);
+const infoD=o=>M('Infolijst · D checklist',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}${o.r.map(t=>`<div class="ck"><i></i><span>${t}</span></div>`).join('')}</div>`);
+const infoE=o=>M('Infolijst · E tabel',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}<table class="tbl"><tr>${o.head.map(h=>`<th>${h}</th>`).join('')}</tr>${o.rows.map(r=>`<tr>${r.map(c=>`<td class="${c==='Closed'||c==='Gesloten'?'x':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`);
+const cardsA=o=>M(`Kaarten · A foto (${o.c.length})`,`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}<div class="cards cA">${o.c.map(c=>`<div>${ph(c.img,'4/3')}<div class="bd"><b>${c.t}</b><span>${c.s}</span><a>${c.l||'More info'} →</a></div></div>`).join('')}</div></div>`);
+const cardsB=o=>M(`Kaarten · B icoon (${o.c.length})`,`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}<div class="cards">${o.c.map(c=>`<div class="cB">${bi[c.i](c.ib||'var(--a)',c.if||'var(--a2)')}<b>${c.t}</b><p>${c.p}</p></div>`).join('')}</div></div>`);
+const cardsC=o=>M('Kaarten · C fotogrid',`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3">${o.h}</h3>`:''}<div class="grid">${o.i.map(k=>ph(k,'4/3')).join('')}</div>${btns(o.b)}</div>`);
+const notice=(t,txt)=>alertBox(null,txt);
+const alertBox=(t,p)=>M('Melding',`<div class="sec"><div class="al">${ic.info}<div>${t?`<b>${t}</b>`:''}${p?`<span>${p}</span>`:''}</div></div></div>`);
+const peopleA=o=>M('CTA · contact',`<div class="cta-b pad end"><div class="cta-av">${ph(o.img||'hostsB','1/1','round')}</div><h2 class="h2 rec">${o.t}</h2><p class="p">${o.p}</p><div class="btns" style="justify-content:center"><a class="btn">${o.b||'Contact us'} →</a></div></div>`);
+const peopleB=o=>M(`Personen · B sprekers (${o.r.length})`,`<div class="sec">${o.k?`<p class="k sec-k">${o.k}</p>`:''}${o.h?`<h3 class="h3" style="margin-bottom:18px">${o.h}</h3>`:''}<div class="spk">${o.r.map((r,i,a)=>`<div>${ph(r[2],'4/5',(i===0?'r-tl':'')+(i===a.length-1?' r-tr':''))}<div class="spk-t"><b>${r[0]}</b><span>${r[1]}</span>${r[3]?`<em>“${r[3]}”</em>`:''}</div></div>`).join('')}</div></div>`);
+const ctaA=o=>ctaB(o);
+const ctaB=o=>M('CTA',`<div class="cta-b pad end">${o.k?`<p class="k">${o.k}</p>`:''}<h2 class="h2 rec">${o.t}</h2>${o.p?`<p class="p">${o.p}</p>`:''}<div class="btns" style="justify-content:center"><a class="btn">${o.b} →</a></div></div>`);
+const partners=(l,n)=>M('Partnerlogo\'s',`<div class="sec" style="text-align:center"><p class="k" style="color:var(--g)">${l}</p><div class="pt">${Array.from({length:n},(_,i)=>`<div class="lg">logo ${i+1}</div>`).join('')}</div></div>`);
+const footerA=()=>M('Footer · A volledig',`<div class="ftA pad">${logo(true)}<p class="p" style="margin-top:16px;font-weight:600;color:#fff">We love to share your stories!<br>Tag us #meetdistrict @meetdistrict</p><div class="soc"><i>in</i><i>ig</i><i>fb</i></div><div class="loc">Gent · Berchem · Brussel · Diegem</div><div class="fl">MeetDistrict NV · Ottergemsesteenweg-Zuid 808 · 9000 Gent<br><a>Email preferences</a> · <a>Privacy policy</a></div></div>`);
+const footerB=()=>M('Footer · B compact',`<div class="ftB">${logo()}<div style="margin-top:8px">You receive this email as a MeetDistrict Member. MeetDistrict NV · Ottergemsesteenweg-Zuid 808 · 9000 Gent<br><a>Email preferences</a> · <a>Privacy policy</a></div></div>`);
+
+/* ---------- families & versions ---------- */
+const T={
+ events:{name:'Events',theme:'t-events',chip:'#792D3C',colors:['--bx','--sy','--cb','--sy25'],why:'Bordeaux-paneel met geel en lichtblauw: de kleuren van de Christmas- en Breakfast-posters.',versions:[
+  {id:'E1',name:'Poster',type:'Uitnodiging groot event',use:'Christmas Party, zomerfeest, Indian Summer. Recoleta-titel, datumbadge, foto in blob-vorm.',secs:()=>[
+    header({label:'Event',icon:'star'}),
+    heroC({k:'Thursday 22nd December',t:'Christmas Party',badge:'18h',badgeS:'MeetDistrict Gent',img:'indian75',m:[['pin','MarketPlace, 3rd floor'],['user','Members + 1 guest']],b:[['Register here']]}),
+    textB({p:['Our festive evening is back: drinks, a warm dinner, music and the best company in the building. We’d love to celebrate the year with you.']}),
+    ctaA({t:'Register before 10th December',p:'Register in time and you’ll also get a ticket for the football match.',b:'Register here'}),
+    notice('info','We take photos during our events. Let us know if you don’t want your picture taken.'),
+    partners('Sponsored by',4),footerA()]},
+  {id:'E2',name:'Workshop / Academy',type:'Training, Lunch & Learn, talk',use:'Kleinere inhoudelijke events met sprekers en praktische info, eventueel twee locaties naast elkaar.',secs:()=>[
+    header({label:'Academy',icon:'cap'}),
+    heroB({k:'Dinsdag 1 december',t:'Lunch &amp; Learn: een AI-first werkdag',img:'hacks',m:[['clock','12:00–13:00'],['pin','Berchem']],b:[['Registreer']]}),
+    textB({hi:'Beste Member,',p:['Hoe ziet een werkdag eruit als AI het eerste is waar je naar grijpt? Twee sprekers nemen je mee achter de schermen, terwijl jij geniet van een verzorgde lunch.'],bye:'Tot dinsdag,'}),
+    peopleB({k:'Sprekers',r:[['Emma Declerck','AI lead · Studio Noord','woman','Mijn dag begint bij een prompt, niet bij mijn inbox.'],['Stefan Van de Poel','Founder · Flowbase','hostD','Wat we na één jaar AI-first écht anders doen.']]}),
+    infoA({k:'Praktisch',cols:[{t:'MeetDistrict Gent',r:[['cal','Dinsdag 5 mei'],['clock','09–12u of 13–16u'],['eur','€95 p.p.']]},{t:'MeetDistrict Berchem',r:[['cal','Dinsdag 5 mei'],['clock','13u30–17u30'],['eur','€95 p.p.']]}]}),
+    ctaA({k:'Inschrijven',t:'Schrijf je in vóór 28 april',p:'Plaatsen zijn beperkt.',b:'Registreer'}),
+    partners('In samenwerking met',1),footerA()]},
+  {id:'E3',name:'Alle locaties',type:'Één event, elke vestiging',use:'National Breakfast Day, Christmas Week, Earth Day: per locatie een eigen datum of plek.',secs:()=>[
+    header({label:'Event',icon:'star'}),
+    heroA({k:'Monday 28th September',t:'National Breakfast Day',img:'foodDetail',m:[['clock','08:30–10:00'],['pin','All locations']],p:'Pastries, good coffee and fresh juice, on us. Just drop by.',rec:true}),
+    infoC({k:'Your breakfast spot',r:[{d:'28',m:'Sep',t:'MeetDistrict Gent',s:'MarketPlace · 1st, 3rd, 5th floor'},{d:'28',m:'Sep',t:'MeetDistrict Berchem',s:'MarketPlace · 1st floor'},{d:'28',m:'Sep',t:'MeetDistrict Brussel',s:'MarketPlace · 2nd floor'},{d:'28',m:'Sep',t:'MeetDistrict Diegem',s:'MarketPlace · 1st floor'}]}),
+    textB({p:['No registration needed. We can’t wait to share the morning with you.']}),
+    partners('Sponsored by',3),footerA()]},
+  {id:'E4',name:'Recap',type:'Bedankt + foto’s',use:'Na het event: bedanking, fotogalerij, link naar alle foto’s en alvast het volgende event.',secs:()=>[
+    header({label:'Recap',icon:'star'}),
+    heroD({icon:'star',k:'Earth Day · Gent',t:'Thank you for making a difference',rec:true}),
+    textB({p:['More than 80 Members joined our cleanup around the building. Together we collected 46 bags of litter. Thank you!']}),
+    cardsC({k:'In pictures',i:['earth65','earthD45','earth27','earthD27'],b:[['See all photos']]}),
+    infoC({k:'Next up',r:[{d:'26',m:'Nov',t:'Connection Café',s:'Brussel · 16:30',b:'Register'}]}),
+    footerA()]}
+ ]},
+ prak:{name:'Praktisch',theme:'t-prak',chip:'#202450',colors:['--db','--sy','--cb','--cb25'],why:'Dark-blue paneel en een sobere opbouw. Je ziet meteen: dit is info die je moet lezen.',versions:[
+  {id:'P1',name:'Parking',type:'Matchdag, werken, afsluiting',use:'Per parking een status met kleur, één highlight en de waarschuwingen in kaarten.',secs:()=>[
+    header({label:'Parking',icon:'park'}),
+    heroB({k:'Sunday 27th December · 18:30',t:'Football match: parking restrictions',img:'gent',m:[['pin','MeetDistrict Gent']]}),
+    infoB({k:'On matchday',pt:40,r:[{n:'1',t:'Parking 1',s:'Outdoor',c:'r',l:'No access all day'},{n:'5',t:'Parking 5',s:'Outdoor',c:'o',l:'Until 13:30'},{n:'3',t:'Parking 3',s:'Underground · reservation required',b:'Reserve'}]}),
+    textC({t:'Outdoor subscription for Parking 1 or 5? Use Parking 3 free of charge that day.'}),
+    cardsB({c:[{i:'person',t:'Access may take longer',p:'Arrive two hours before kick-off if you have a meeting.'},{i:'warnb',ib:'var(--vo)',if:'#fff',t:'Stadium zones off-limits',p:'Entering football areas without a ticket is prohibited.'}]}),
+    textB({p:['Thank you for helping us keep things safe for everyone.'],s:{img:'hostG',n:'Team MeetDistrict Gent',r:'Front desk · ground floor'}}),
+    footerA()]},
+  {id:'P2',name:'Storing / werken',type:'Water, lift, wifi, renovatie',use:'Eén probleem, wat het betekent, wat je kan doen. Geen foto: snel en duidelijk.',secs:()=>[
+    header({label:'Info',icon:'warnb'}),
+    heroD({icon:'warnb',k:'Until Friday 27th February',t:'No drinkable water',m:[['pin','MeetDistrict Berchem']]}),
+    textB({p:['During roadworks in the Karel Coggestraat, a water pipe was damaged. Our tap water is currently not safe to drink. We’ll keep you posted.']}),
+    textC({t:'Where can I get water or coffee?',p:'Bottled water and coffee are available at the FrontDesk on the ground floor.'}),
+    footerA()]},
+  {id:'P3',name:'Openingsuren',type:'Feestdagen, sluitingen',use:'Afwijkende openingsuren per locatie in één tabel. Ook voor brugdagen en zomersluiting.',secs:()=>[
+    header({label:'Opening hours',icon:'clockb'}),
+    heroD({icon:'clockb',k:'Holiday season',t:'Opening hours 24/12 – 2/1'}),
+    infoE({pt:40,head:['Location','24/12','25–26/12','31/12','1/1'],rows:[['Gent','until 14h','Closed','until 14h','Closed'],['Berchem','until 14h','Closed','until 14h','Closed'],['Brussel','until 12h','Closed','until 12h','Closed'],['Diegem','until 12h','Closed','until 12h','Closed']]}),
+    textC({t:'Your badge keeps working 24/7',p:'Private offices stay accessible. The front desk and catering are closed on the days marked.'}),
+    footerA()]}
+ ]},
+ comm:{name:'Community',theme:'t-comm',chip:'#D9563A',colors:['--bp','--vo','--bx','--bp25'],why:'Roze paneel met bordeaux titel en oranje iconen: warm, persoonlijk, voor alles over Members en diensten.',versions:[
+  {id:'C1',name:'Update',type:'Nieuwe dienst of wijziging',use:'CoffeeCorner, GUS Foods, app-update, prijswijziging: uitleg in stappen via de zigzag.',secs:()=>[
+    header({label:'Update',icon:'cup'}),
+    heroA({k:'Update · from 15 October',t:'Your CoffeeCorner is changing',img:'tap'}),
+    textB({p:['A great cup of coffee is part of your day at MeetDistrict. Here’s what changes, step by step.']}),
+    zigzag({items:[{img:'phoneHand',k:'Step 1',t:'Scan your coffee',p:'Update the My MeetDistrict app and scan the QR code at the machine.'},{img:'nespresso',k:'Step 2',t:'€1.50 per cup',p:'Paid coffee starts from 1 November. The date may differ per location.'},{img:'hacks2',k:'Company Managers',t:'Set a limit per person',p:'Your Host can set a maximum number of coffees for your team.',b:'Ask your Host'}]}),
+    peopleA({t:'Questions?',p:'Febe and Lynn are always happy to help.'}),
+    footerA()]},
+  {id:'C2',name:'Persoonlijk',type:'Giveaway, felicitatie, oproep',use:'Kort community-bericht, Recoleta-titel, geen hero-foto nodig.',secs:()=>[
+    header({label:'Community',icon:'heart'}),
+    heroD({icon:'heart',ib:'var(--vo)',if:'var(--bx)',k:'12th &amp; 13th May',t:'A little giveaway from Benckmar',m:[['pin','PrivateOffice 114 · Berchem']],rec:true}),
+    textB({p:['Out of toothpaste? Need cleaning supplies or floss? Our Members from Benckmar are clearing out perfectly useful products and would love to give them a second life.','Stop by and take whatever you can use. First come, first served.']}),
+    footerA()]},
+  {id:'C3',name:'Welkom',type:'Onboarding nieuwe Member',use:'Automatisch bij de start: je host, je eerste dag, wifi, badge, app en parking.',secs:()=>[
+    header({label:'Welcome',icon:'keyhole'}),
+    heroB({k:'Welcome to MeetDistrict',t:'Glad you’re here, Sarah',img:'walk',rec:true,m:[['pin','MeetDistrict Gent']]}),
+    textB({hi:'Hi Sarah,',p:['From today you’re part of a community of more than 3,000 Members. Here’s everything you need for a smooth first day.'],s:{img:'hostG',n:'Lotte',r:'Your Host · MeetDistrict Gent'}}),
+    infoA({k:'Your first day',cols:[{r:[['key','Pick up your badge at the front desk'],['wifi','Wifi: MeetDistrict · code in the app'],['park','Parking 3 with your plate number'],['cal','Book meeting rooms in the app']].map(r=>r[0]==='park'?['pin',r[1]]:r)}]}),
+    infoD({k:'Get started',r:['Download the My MeetDistrict app','Complete your profile so others can find you','Join the next Connection Café']}),
+    cardsA({k:'Coming up',c:[{img:'summer2',t:'Connection Café',s:'Gent · 26 Nov',l:'Register'},{img:'summer3',t:'Summer Drinks',s:'All locations · 26 Jun',l:'Discover'}]}),
+    footerA()]},
+  {id:'C4',name:'Membership',type:'Einde, verlenging, upgrade',use:'Lifecycle via workflow: membership loopt af, laatste herinnering, upgrade naar private office.',secs:()=>[
+    header({label:'Membership',icon:'person'}),
+    heroB({k:'Let’s talk if you’d like to continue',t:'Last reminder to renew your Membership',img:'wellbeing'}),
+    textB({p:['Two weeks ago, your Membership came to an end. If you enjoyed working from our locations, we’re happy to think along about a solution for you or your team.','Not the right moment? No worries, you’re always welcome to drop by.']}),
+    ctaA({k:'Stay connected',t:'Renew in one click',p:'Your settings and badge are ready to go.',b:'Renew my Membership'}),
+    footerA()]}
+ ]},
+ news:{name:'Newsletter',theme:'t-news',chip:'#3C489D',colors:['--rb','--cb','--db','--cb25'],why:'Regal-blue paneel met lichtblauw: de kleuren van de “Nothing will work unless you do”-banners.',versions:[
+  {id:'N1',name:'Maandoverzicht',type:'Maandelijkse nieuwsbrief',use:'Hero, drie verhalen in zigzag, agenda en een afsluitende banner (upsell).',secs:()=>[
+    header({label:'News',icon:'bell'}),
+    heroA({k:'Newsletter · December',t:'Nothing will work unless you do.',img:'summer',p:'News from our locations, new Members and what’s coming up this month.',rec:true}),
+    zigzag({k:'This month',h:'At MeetDistrict',items:[{img:'game',t:'New GameCorner in Berchem',p:'Table football, arcade and a quiet spot for a break between meetings.',b:'Discover'},{img:'silent',t:'SilentDistrict opens in Gent',p:'A quiet floor for deep work: no calls, no meetings, just focus.',b:'Book now'},{img:'goodMember',t:'Charity: Caritas',p:'Thanks to you, we raised €4,200 for Caritas International.'}]}),
+    infoC({k:'Agenda',r:[{d:'26',m:'Nov',t:'Connection Café',s:'Brussel · 16:30',b:'Register'},{d:'1',m:'Dec',t:'Lunch &amp; Learn',s:'Berchem · 12:00',b:'Register'},{d:'17',m:'Dec',t:'Christmas Party',s:'Gent · 17:30',b:'Register'}]}),
+    ctaB({t:'Need a room for 40 people?',p:'Our event spaces are available for Members at a special rate.',b:'Check event spaces'}),
+    footerA()]},
+  {id:'N2',name:'Locatie in de kijker',type:'Spotlight per vestiging',use:'Nieuwsbrief rond één locatie: nieuwe ruimtes, het host-team, perks.',secs:()=>[
+    header({label:'News',icon:'bell'}),
+    heroB({k:'Spotlight',t:'MeetDistrict Diegem',img:'diegem',m:[['pin','Diegem · Brussels Airport']],b:[['Discover Diegem']]}),
+    peopleB({k:'Meet the team',h:'Your Hosts in Diegem',r:[['Marie','Host','hostD','Ask me about meeting rooms.'],['Ines','Host','hostBr','Ask me about events.'],['Lotte','Community','hostG','Ask me about new Members.']]}),
+    cardsB({k:'Member perks',c:[{i:'cup',t:'CoffeeCorner',p:'Nespresso on every floor.'},{i:'person',t:'Networking',p:'Monthly Connection Café.'},{i:'star',t:'Events',p:'Breakfasts, talks, parties.'}]}),
+    cardsA({k:'Spaces',pt:28,c:[{img:'breakout',t:'BreakOut Room',s:'Up to 20 people'},{img:'market2',t:'MarketPlace',s:'Up to 150 people'}]}),
+    footerA()]}
+ ]}
+};
+
+/* ---------- UI ---------- */
+let cur={t:'overview',v:0,vp:'d',mods:false,pt:false};
+const $=s=>document.querySelector(s);
+function tabs(){
+  $('#tabs').innerHTML=`<button data-t="overview" aria-pressed="${cur.t==='overview'}">Overzicht</button>`+Object.entries(T).map(([k,x])=>`<button data-t="${k}" aria-pressed="${k===cur.t}"><i style="background:${x.chip}"></i>${x.name}</button>`).join('');
+}
+function overview(){
+  $('#stage').innerHTML=`<div class="rules"><h2>Eén lijn, vier families</h2><ol>
+   <li><b>Zelfde frame:</b> header (logo links, type rechts), hero, witte body, footer. Altijd in die volgorde.</li>
+   <li><b>Herkenning in 1 seconde:</b> de kleur van het hero-paneel + het brand-icoon + het typelabel rechtsboven.</li>
+   <li><b>Elke hero eindigt op een afgeronde hoek rechtsonder</b> (100px), ook als er een foto onder staat.</li>
+   <li><b>Titels in Helvetica Neue</b>, Recoleta alleen voor persoonlijke of feestelijke mails.</li>
+   <li><b>Info staat in lichte vlakken</b> in de tint van de familie, met dezelfde afgeronde hoek.</li>
+   <li><b>Elke mail sluit af met een echte host</b> (foto + naam), nooit met een anonieme “team”-regel.</li>
+   <li><b>Foto's in vaste verhoudingen</b> (16:9, 1:1, 4:3) die altijd gevuld zijn: licht, open en spontaan.</li>
+   <li><b>Elk fotovak heeft een vast fototype</b> uit de guideline. <b>Dream</b> (detail, hand, geen volledig gezicht) voor de hero van updates en de stappen in de zigzag. <b>Offer</b> (warm, geënsceneerd) voor de hero van welkom en membership. <b>Proof</b> (echte momenten) voor events, recaps en de nieuwsbrief.</li>
+   <li><b>Knoppen zijn altijd rechthoekig:</b> zwart op licht, wit op donker.</li></ol></div>
+   <div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
+  document.querySelectorAll('.mini').forEach(m=>{const s=m.clientWidth/600;m.querySelector('.mail').style.transform=`scale(${s})`;});
+  $('#side').innerHTML=`<h2>Welke mails stuurt MeetDistrict?</h2><p class="use">Een coworking space communiceert met Members over vier dingen. Elke familie heeft een eigen kleur, icoon en label.</p>
+   <h3>Events</h3><ul><li>Uitnodiging groot event <span>E1</span></li><li>Workshop, Academy, Lunch &amp; Learn <span>E2</span></li><li>Event op alle locaties <span>E3</span></li><li>Reminder / last call <span>E1–E3</span></li><li>Recap met foto's <span>E4</span></li></ul>
+   <h3>Praktisch</h3><ul><li>Parking, matchdagen <span>P1</span></li><li>Storing, werken, veiligheid, brandoefening <span>P2</span></li><li>Openingsuren, feestdagen, sluitingen <span>P3</span></li></ul>
+   <h3>Community</h3><ul><li>Nieuwe dienst of wijziging (koffie, catering, app, prijzen) <span>C1</span></li><li>Giveaway, oproep, felicitatie, charity <span>C2</span></li><li>Welkom nieuwe Member <span>C3</span></li><li>Membership loopt af, verlenging, upgrade <span>C4</span></li><li>Enquête / feedback <span>C2</span></li></ul>
+   <h3>Newsletter</h3><ul><li>Maandoverzicht <span>N1</span></li><li>Locatie in de kijker <span>N2</span></li><li>Perks, nieuwe Members, jobs, upsell van ruimtes <span>N1/N2</span></li></ul>
+   <p class="note">Niet in scope: boekingsbevestigingen en facturen. Die komen uit het boekingsplatform, niet uit HubSpot.</p>`;
+}
+function view(){
+  const x=T[cur.t],v=x.versions[cur.v];
+  $('#stage').innerHTML=`<div class="bar"><div class="vers">${x.versions.map((y,i)=>`<button data-i="${i}" aria-pressed="${i===cur.v}">${y.id} · ${y.name}</button>`).join('')}</div><div class="seg"><button data-vp="d" aria-pressed="${cur.vp==='d'}">Desktop 600</button><button data-vp="m" aria-pressed="${cur.vp==='m'}">Mobile 375</button></div><label><input type="checkbox" id="mods" ${cur.mods?'checked':''}> Modulenamen</label><label><input type="checkbox" id="pt" ${cur.pt?'checked':''}> Fototype</label></div><div class="frame"><div class="mail ${x.theme} ${cur.vp==='m'?'m':''} ${cur.mods?'show-mods':''} ${cur.pt?'show-pt':''}" id="mail">${v.secs().join('')}</div></div>`;
+  const mods=[...document.querySelectorAll('#mail .mod')].map(m=>m.dataset.mod);
+  $('#side').innerHTML=`<h2>${v.id} · ${v.name}</h2><p class="use"><b style="color:var(--ink)">${v.type}.</b> ${v.use}</p><h3>Familie: ${x.name}</h3><div class="sw">${x.colors.map(c=>`<i style="background:var(${c})"></i>`).join('')}</div><p class="use" style="margin-top:8px">${x.why}</p><h3>Opbouw (${mods.length} secties)</h3><ol>${mods.map(m=>{const[a,b]=m.split(' · ');return`<li><b>${a}</b>${b?` <span>· ${b}</span>`:''}</li>`}).join('')}</ol><p class="note">Mockup, geen productiecode. Foto's: meetdistrict.com. Ze staan in een vaste verhouding en vullen die altijd. In de mail gebeurt dat met background-cover + VML voor Outlook. Afgeronde hoeken vallen in classic Outlook terug op recht. Fraunces staat hier in voor Recoleta.</p>`;
+}
+function viewKey(){return cur.t==='overview'?'overzicht':cur.t+'-'+T[cur.t].versions[cur.v].id;}
+function viewLabel(){return cur.t==='overview'?'het overzicht':T[cur.t].versions[cur.v].id+' · '+T[cur.t].versions[cur.v].name;}
+function render(){tabs();cur.t==='overview'?overview():view();
+  const k=viewKey();document.documentElement.setAttribute('data-view',k);document.documentElement.setAttribute('data-view-label',viewLabel());
+  try{history.replaceState(null,'','#'+k+(cur.t!=='overview'&&cur.vp==='m'?'-m':''))}catch(e){}
+  if(window.fbReload)requestAnimationFrame(()=>window.fbReload(viewLabel()));}
+(function(){const h=(location.hash||'').slice(1);if(!h||h==='overzicht')return;const m=h.match(/^(\w+)-([A-Z]\d)(-m)?$/);if(!m||!T[m[1]])return;const i=T[m[1]].versions.findIndex(x=>x.id===m[2]);if(i<0)return;cur.t=m[1];cur.v=i;if(m[3])cur.vp='m';})();
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();const[a,b]=g.dataset.go.split(':');cur.t=a;cur.v=+b;render();scrollTo(0,0);return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){cur.t=b.dataset.t;cur.v=0}else if(b.dataset.i){cur.v=+b.dataset.i}else if(b.dataset.vp){cur.vp=b.dataset.vp}else return;
+  render();
+});
+document.addEventListener('change',e=>{if(e.target.id==='mods'){cur.mods=e.target.checked;render()}if(e.target.id==='pt'){cur.pt=e.target.checked;render()}});
+addEventListener('resize',()=>{if(cur.t==='overview')document.querySelectorAll('.mini').forEach(m=>{m.querySelector('.mail').style.transform=`scale(${m.clientWidth/600})`})});
+render();
+</script>
+<script src="feedback.js" data-site="meetdistrict-email" data-accent="#3C489D" defer></script>
+</body>
+</html>
