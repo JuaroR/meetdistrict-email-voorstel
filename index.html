@@ -235,23 +235,24 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 @container (max-width:480px){.ftB{padding:20px}}
 
 /* leadstreet branding */
-.ls-by{display:flex;align-items:center;gap:8px;text-decoration:none;color:#525252;font:500 12px var(--pop);padding:4px 10px 4px 12px;border:1px solid #E5E5E5;border-radius:999px;background:#fff}
-.ls-by img{height:20px;width:auto;display:block}
-.ls-by:hover{border-color:#B91C21}
-.ls-foot{background:linear-gradient(135deg,#B91C21 0%,#7F1619 100%);color:#fff}
-.ls-foot-in{max-width:1280px;margin:0 auto;padding:28px 170px 28px 16px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-.ls-foot .ls-logo{background:#fff;border-radius:12px;padding:10px 14px;display:inline-flex}
-.ls-foot .ls-logo img{height:30px;width:auto;display:block}
-.ls-foot p{margin:0;font:400 14px/1.6 var(--pop);color:rgba(255,255,255,.9);max-width:620px}
-.ls-foot p b{color:#fff}
-.ls-foot a.ls-cta{display:inline-block;background:#F5C518;color:#0B0A0A;font:700 14px var(--pop);padding:12px 20px;border-radius:999px;text-decoration:none;white-space:nowrap}
-@media (max-width:640px){.ls-by span{display:none}.ls-foot-in{padding:24px 16px 88px}}
+.ls-bar{background:linear-gradient(135deg,#B91C21 0%,#7F1619 100%);color:#fff}
+.ls-bar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ls-bar a.ls-home{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:500 13px var(--pop)}
+.ls-bar img{height:26px;width:auto;display:block}
+.ls-bar .ls-sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
+.ls-bar .ls-txt{opacity:.9}
+.ls-bar a.ls-cta{background:#F5C518;color:#0B0A0A;font:700 12px var(--pop);padding:7px 14px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.top{top:0}
+@media (max-width:640px){.ls-bar .ls-sep,.ls-bar .ls-txt{display:none}}
 </style>
 </head>
 <body>
+<div class="ls-bar"><div class="ls-bar-in">
+  <a class="ls-home" href="https://www.leadstreet.be" target="_blank" rel="noopener"><img src="leadstreet-logo-white.png" alt="leadstreet · HubSpot. Done Right."><span class="ls-sep"></span><span class="ls-txt">Voorstel voor MeetDistrict, ontworpen en gebouwd door leadstreet</span></a>
+  <a class="ls-cta" href="https://www.leadstreet.be" target="_blank" rel="noopener">leadstreet.be &rarr;</a>
+</div></div>
 <div class="top"><div class="top-in">
   <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M4 4V28L16 16ZM28 4V28L16 16Z" fill="none" stroke="#1F1F1F" stroke-width="3.2"/></svg>MeetDistrict · email templates <small>voorstel v2</small></div>
-  <a class="ls-by" href="https://www.leadstreet.be" target="_blank" rel="noopener" title="Ontworpen en gebouwd door leadstreet"><span>Gemaakt door</span><img src="leadstreet-logo.png" alt="leadstreet"></a>
   <div class="tabs" id="tabs"></div>
 </div></div>
 <div class="app">
@@ -492,13 +493,6 @@ document.addEventListener('change',e=>{if(e.target.id==='mods'){cur.mods=e.targe
 addEventListener('resize',()=>{if(cur.t==='overview')document.querySelectorAll('.mini').forEach(m=>{m.querySelector('.mail').style.transform=`scale(${m.clientWidth/600})`})});
 render();
 </script>
-<footer class="ls-foot"><div class="ls-foot-in">
-  <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-    <span class="ls-logo"><img src="leadstreet-logo.png" alt="leadstreet · HubSpot. Done Right."></span>
-    <p>Dit voorstel voor de <b>MeetDistrict email templates</b> is ontworpen en gebouwd door <b>leadstreet</b>, HubSpot Elite Partner. Laat je feedback achter via de knop rechtsonder.</p>
-  </div>
-  <a class="ls-cta" href="https://www.leadstreet.be" target="_blank" rel="noopener">leadstreet.be &rarr;</a>
-</div></footer>
 <script src="feedback.js" data-site="meetdistrict-email" data-accent="#3C489D" defer></script>
 </body>
 </html>
