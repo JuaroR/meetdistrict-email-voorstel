@@ -39,8 +39,8 @@
     '.lsb-ctx b{color:#404040;font-weight:600}' +
     '.lsb-end{display:flex;align-items:center;gap:16px}' +
     '.lsb-me{position:relative}' +
-    '.lsb-me>button{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d02329;background:transparent;border-radius:9999px;padding:2px 12px 2px 3px;font:inherit;font-size:14px;font-weight:600;color:#0b0a0a;cursor:pointer;transition:opacity .15s}' +
-    '.lsb-me>button:hover{opacity:.75}' +
+    '.lsb-me>button{display:flex;align-items:center;gap:8px;height:36px;border:1px solid #d02329;background:transparent;border-radius:9999px;padding:2px 14px 2px 3px;font:inherit;font-size:14px;font-weight:600;color:#0b0a0a;cursor:pointer;transition:opacity .15s}' +
+    '.lsb-me>button:hover{opacity:.7}' +
     '.lsb-av{width:28px;height:28px;border-radius:50%;background:#d02329;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 auto}' +
     '.lsb-av img{width:100%;height:100%;object-fit:cover;display:block}' +
     '.lsb .lsb-cta{height:36px;padding:8px 12px;border:1px solid #d02329;border-radius:9999px;background:#d02329;color:#fafafa;font-weight:600;justify-content:center;white-space:nowrap;transition:opacity .15s}' +
@@ -85,14 +85,13 @@
     (OTHER_URL ? '<a href="' + esc(OTHER_URL) + '">' + esc(OTHER) + ' →</a>' : '') +
     '</div></div>' +
     '<div class="lsb-end">' +
-    '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">' + esc(CONTACT.name.split(' ')[0]) + '</span></button>' +
+    '<div class="lsb-me"><button type="button" aria-expanded="false" aria-haspopup="true">' + avatar() + '<span class="lsb-name">Contactpersoon</span></button>' +
     '<div class="lsb-card" hidden>' +
     '<div class="lsb-who">' + avatar() + '<div><b>' + esc(CONTACT.name) + '</b><span>' + esc(CONTACT.role ? CONTACT.role + ' · leadstreet' : 'Je aanspreekpunt bij leadstreet') + '</span></div></div>' +
     '<div class="lsb-row"><a href="mailto:' + esc(CONTACT.email) + '">' + esc(CONTACT.email) + '</a>' +
     (CONTACT.phone ? '<a href="tel:' + esc(CONTACT.phone.replace(/\s/g, '')) + '">' + esc(CONTACT.phone) + '</a>' : '') + '</div>' +
     '<a class="lsb-cta" href="' + esc(mail) + '">Stuur een mail</a>' +
     '</div></div>' +
-    '<a class="lsb-cta" href="' + esc(mail) + '">Contacteer ons</a>' +
     '</div></div>';
 
   function mount() {
