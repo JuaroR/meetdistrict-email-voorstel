@@ -235,13 +235,23 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .ftB a{color:var(--ink)}
 @container (max-width:480px){.ftB{padding:20px}}
 
+
+/* family chips in the leadstreet nav */
+.lsb-nav a[href^="#"]::before{content:"";width:10px;height:10px;margin-right:8px;display:inline-block;flex:0 0 10px}
+.lsb-nav a[href="#overzicht"]::before{display:none}
+.lsb-nav a[href="#events"]::before{background:#792D3C}
+.lsb-nav a[href="#prak"]::before{background:#202450}
+.lsb-nav a[href="#comm"]::before{background:#D9563A}
+.lsb-nav a[href="#news"]::before{background:#3C489D}
+.side{top:96px}
+.lsb .lsb-start{flex:1 1 auto;min-width:0}
+.lsb .lsb-nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+.lsb .lsb-nav::-webkit-scrollbar{display:none}
+@media (max-width:1280px){.lsb .lsb-ctx{display:none}}
+@media (max-width:1180px){.lsb .lsb-end>.lsb-cta{display:none}.lsb .lsb-name{display:none}.lsb .lsb-me>button{padding:3px}.lsb .lsb-nav{gap:4px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="top-in">
-  <div class="brand"><svg width="18" height="18" viewBox="0 0 32 32"><path d="M4 4V28L16 16ZM28 4V28L16 16Z" fill="none" stroke="#1F1F1F" stroke-width="3.2"/></svg>MeetDistrict · email templates <small>voorstel v2</small></div>
-  <div class="tabs" id="tabs"></div>
-</div></div>
 <div class="app">
   <div class="stage" id="stage"></div>
   <aside class="side" id="side"></aside>
@@ -435,7 +445,7 @@ const T={
 let cur={t:'overview',v:0,vp:'d',mods:false,pt:false};
 const $=s=>document.querySelector(s);
 function tabs(){
-  $('#tabs').innerHTML=`<button data-t="overview" aria-pressed="${cur.t==='overview'}">Overzicht</button>`+Object.entries(T).map(([k,x])=>`<button data-t="${k}" aria-pressed="${k===cur.t}"><i style="background:${x.chip}"></i>${x.name}</button>`).join('');
+  document.querySelectorAll('.lsb-nav a').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);const on=(k==='overzicht'&&cur.t==='overview')||k===cur.t;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 }
 function overview(){
   $('#stage').innerHTML=`<div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
@@ -457,6 +467,7 @@ function render(){tabs();cur.t==='overview'?overview():view();
   if(window.fbReload)requestAnimationFrame(()=>window.fbReload(viewLabel()));}
 (function(){const h=(location.hash||'').slice(1);if(!h||h==='overzicht')return;const m=h.match(/^(\w+)-([A-Z]\d)(-m)?$/);if(!m||!T[m[1]])return;const i=T[m[1]].versions.findIndex(x=>x.id===m[2]);if(i<0)return;cur.t=m[1];cur.v=i;if(m[3])cur.vp='m';})();
 document.addEventListener('click',e=>{
+  const n=e.target.closest('.lsb-nav a[href^="#"]');if(n){e.preventDefault();const k=n.getAttribute('href').slice(1);cur.t=(k==='overzicht'||!T[k])?'overview':k;cur.v=0;render();scrollTo(0,0);return}
   const g=e.target.closest('[data-go]');if(g){e.preventDefault();const[a,b]=g.dataset.go.split(':');cur.t=a;cur.v=+b;render();scrollTo(0,0);return}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t){cur.t=b.dataset.t;cur.v=0}else if(b.dataset.i){cur.v=+b.dataset.i}else if(b.dataset.vp){cur.vp=b.dataset.vp}else return;
@@ -466,7 +477,8 @@ document.addEventListener('change',e=>{if(e.target.id==='mods'){cur.mods=e.targe
 addEventListener('resize',()=>{if(cur.t==='overview')document.querySelectorAll('.mini').forEach(m=>{m.querySelector('.mail').style.transform=`scale(${m.clientWidth/600})`})});
 render();
 </script>
-<script src="ls-bar.js" data-title="Voorstel email templates" data-brand="MeetDistrict" data-nav="" defer></script>
+<script>addEventListener("DOMContentLoaded",()=>setTimeout(()=>{try{tabs()}catch(e){}},0));</script>
+<script src="ls-bar.js" data-title="Voorstel email templates" data-brand="MeetDistrict" data-nav="Overzicht|#overzicht;Events|#events;Praktisch|#prak;Community|#comm;Newsletter|#news" defer></script>
 <script src="feedback.js" data-site="meetdistrict-email" data-accent="#3C489D" defer></script>
 </body>
 </html>
