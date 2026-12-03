@@ -46,7 +46,8 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 .ovc h3{font:700 20px var(--hel);margin:0 0 2px;display:flex;align-items:center;gap:10px}
 .ovc h3 svg{width:30px;height:30px}
 .ovc .why{font-size:12px;color:var(--g);margin:0 0 12px}
-.mini{width:100%;aspect-ratio:600/420;overflow:hidden;position:relative;background:#fff;border:1px solid var(--hg);margin-bottom:12px}
+.mini{width:100%;aspect-ratio:600/820;overflow:hidden;position:relative;background:#fff;border:1px solid var(--hg);margin-bottom:12px;cursor:pointer}
+.mini::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
 .mini .mail{position:absolute;top:0;left:0;transform-origin:0 0;box-shadow:none;width:600px;max-width:none}
 .ovc table{width:100%;border-collapse:collapse;font-size:13px}
 .ovc td{padding:6px 0;border-top:1px solid var(--hg);vertical-align:top}
@@ -448,9 +449,10 @@ function tabs(){
   document.querySelectorAll('.lsb-nav a').forEach(a=>{const k=(a.getAttribute('href')||'').slice(1);const on=(k==='overzicht'&&cur.t==='overview')||k===cur.t;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
 }
 function overview(){
-  $('#stage').innerHTML=`<div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
-  document.querySelectorAll('.mini').forEach(m=>{const s=m.clientWidth/600;m.querySelector('.mail').style.transform=`scale(${s})`;});
+  $('#stage').innerHTML=`<div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}" data-go="${k}:0" title="Open ${x.versions[0].id} · ${x.versions[0].name}"><div class="mail ${x.theme}">${x.versions[0].secs().join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
   $('#side').innerHTML='';document.querySelector('.app').classList.add('solo');
+  const fit=()=>document.querySelectorAll('.mini').forEach(m=>{m.querySelector('.mail').style.transform=`scale(${m.clientWidth/600})`;});
+  fit();requestAnimationFrame(fit);
 }
 function view(){
   document.querySelector('.app').classList.remove('solo');
