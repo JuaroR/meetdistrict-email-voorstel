@@ -235,8 +235,9 @@ body{margin:0;background:var(--hg);font-family:var(--pop);color:var(--ink);-webk
 @container (max-width:480px){.ftB{padding:20px}}
 
 /* leadstreet branding */
-.ls-bar{background:linear-gradient(135deg,#B91C21 0%,#7F1619 100%);color:#fff}
-.ls-bar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ls-bar{position:relative;overflow:hidden;background:linear-gradient(135deg,#B91C21 0%,#7F1619 100%);color:#fff}
+.ls-bar::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);background-size:18px 18px;background-position:-1px -1px;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.6) 35%,transparent 75%)}
+.ls-bar-in{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .ls-bar a.ls-home{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:500 13px var(--pop)}
 .ls-bar img{height:26px;width:auto;display:block}
 .ls-bar .ls-sep{width:1px;height:22px;background:rgba(255,255,255,.35)}
@@ -456,11 +457,11 @@ function overview(){
    <li><b>Herkenning in 1 seconde:</b> de kleur van het hero-paneel + het brand-icoon + het typelabel rechtsboven.</li>
    <li><b>Elke hero eindigt op een afgeronde hoek rechtsonder</b> (100px), ook als er een foto onder staat.</li>
    <li><b>Alle titels in Helvetica Neue</b>, tekst in Poppins. Geen Recoleta: Gmail en Outlook kunnen het niet tonen.</li>
-   <li><b>Info staat in lichte vlakken</b> in de tint van de familie, met dezelfde afgeronde hoek.</li>
+   <li><b>Info staat in lichte, rechte vlakken</b> in de tint van de familie. Ronde hoeken alleen op hero, CTA en foto's. Meldingen altijd in hetzelfde gele blok.</li>
    <li><b>Elke mail sluit af met een echte host</b> (foto + naam), nooit met een anonieme “team”-regel.</li>
    <li><b>Foto's in vaste verhoudingen</b> (16:9, 1:1, 4:3) die altijd gevuld zijn: licht, open en spontaan.</li>
    <li><b>Elk fotovak heeft een vast fototype</b> uit de guideline. <b>Dream</b> (detail, hand, geen volledig gezicht) voor de hero van updates en de stappen in de zigzag. <b>Offer</b> (warm, geënsceneerd) voor de hero van welkom en membership. <b>Proof</b> (echte momenten) voor events, recaps en de nieuwsbrief.</li>
-   <li><b>Knoppen zijn altijd rechthoekig:</b> zwart op licht, wit op donker.</li></ol></div>
+   <li><b>Knoppen zijn altijd rechthoekig</b>, max. 2 per groep: regal-blue op licht, lichtblauw op een kleurvlak. Een tweede knop is secundair (lichtblauw of wit).</li></ol></div>
    <div class="ov">${Object.entries(T).map(([k,x])=>`<div class="ovc"><h3>${bi[{events:'star',prak:'park',comm:'heart',news:'bell'}[k]](x.chip,'#fff')}${x.name}</h3><p class="why">${x.why}</p><div class="mini" data-k="${k}"><div class="mail ${x.theme}">${x.versions[0].secs().slice(0,2).join('')}</div></div><table>${x.versions.map((v,i)=>`<tr><td>${v.id}</td><td><a href="#" data-go="${k}:${i}" style="color:var(--ink);font-weight:600">${v.name}</a><small>${v.type}</small></td></tr>`).join('')}</table></div>`).join('')}</div>`;
   document.querySelectorAll('.mini').forEach(m=>{const s=m.clientWidth/600;m.querySelector('.mail').style.transform=`scale(${s})`;});
   $('#side').innerHTML=`<h2>Welke mails stuurt MeetDistrict?</h2><p class="use">Een coworking space communiceert met Members over vier dingen. Elke familie heeft een eigen kleur, icoon en label.</p>
